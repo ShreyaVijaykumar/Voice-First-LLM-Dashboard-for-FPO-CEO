@@ -1,11 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.config.database import SessionLocal
-from app.models.local_rate import LocalRate
+from app.repositories.price_repo import get_last_5_days_prices
 from app.services.govt_api import fetch_govt_price
-from app.services.comparison import compare_prices
+from app.services.price_service import enrich_price_records
 
 router = APIRouter()
+
 
 def get_db():
     db = SessionLocal()
@@ -14,34 +15,37 @@ def get_db():
     finally:
         db.close()
 
-@router.get("/compare-price")
-def compare_price(
-    commodity: str,
+
+@router.get("/prices/last-5-days")
+def last_5_days_prices(
+    vegetable: str,
     state: str,
     district: str,
     api_key: str,
     db: Session = Depends(get_db)
 ):
-    local = (
-        db.query(LocalRate)
-        .filter(LocalRate.commodity == commodity)
-        .order_by(LocalRate.arrival_date.desc())
-        .first()
+    # 1️⃣ Local DB data
+    last_5_days = get_last_5_days_prices(db, vegetable)
+
+    # 2️⃣ Govt API (50kg)
+    govt_data = fetch_govt_price(
+        commodity=vegetable,
+        state=state,
+        district=district,
+        api_key=api_key
     )
 
-    if not local:
-        raise HTTPException(status_code=404, detail="Local price not found")
+    govt_price_50kg = (
+        float(govt_data["modal_price"])
+        if govt_data and govt_data.get("modal_price")
+        else None
+    )
 
-    govt = fetch_govt_price(commodity, state, district, api_key)
+    # 3️⃣ Attach govt price to EACH record
+    for record in last_5_days:
+        record["govt_price"] = govt_price_50kg
 
-    if not govt:
-        raise HTTPException(status_code=502, detail="Govt price API unavailable")
+    # 4️⃣ Convert to per-kg + calculate profit/loss
+    enriched = enrich_price_records(last_5_days)
 
-    comparison = compare_prices(local.local_price, float(govt["modal_price"]))
-
-    return {
-        "commodity": commodity,
-        "local_price": local.local_price,
-        "govt_price": govt["modal_price"],
-        "comparison": comparison
-    }
+    return enriched
