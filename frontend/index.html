@@ -1,48 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>FPO Voice BI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPO Price Comparison</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+    <div class="container">
+        <h1>Vegetable Price Comparison (Local vs Govt)</h1>
 
-<h2>🎙️ Ask in Hindi</h2>
-<button onclick="startRecording()">Start</button>
-<button onclick="stopRecording()">Stop</button>
+        <div class="controls">
+            <select id="vegetableSelect">
+                <option value="" disabled selected>Select Vegetable</option>
+            </select>
+            <button id="micButton">🎤 Speak</button>
+        </div>
 
-<pre id="output"></pre>
+        <canvas id="priceChart" width="600" height="400"></canvas>
 
-<script>
-let mediaRecorder;
-let audioChunks = [];
+        <div id="results"></div>
+    </div>
 
-async function startRecording() {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  mediaRecorder = new MediaRecorder(stream);
-  audioChunks = [];
+    <input type="file" id="audioInput" accept="audio/*" style="display:none;" />
 
-  mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-  mediaRecorder.start();
-}
-
-async function stopRecording() {
-  mediaRecorder.stop();
-
-  mediaRecorder.onstop = async () => {
-    const blob = new Blob(audioChunks, { type: 'audio/wav' });
-    const formData = new FormData();
-    formData.append("file", blob);
-
-    const res = await fetch("http://127.0.0.1:8000/voice/process", {
-      method: "POST",
-      body: formData
-    });
-
-    const data = await res.json();
-    document.getElementById("output").textContent =
-      JSON.stringify(data, null, 2);
-  };
-}
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>

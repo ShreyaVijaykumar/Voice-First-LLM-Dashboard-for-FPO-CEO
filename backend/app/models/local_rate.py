@@ -10,3 +10,4 @@ class LocalRate(Base):
     grade = Column(String(50))
     arrival_date = Column(Date)
     local_price = Column(Float)
+
