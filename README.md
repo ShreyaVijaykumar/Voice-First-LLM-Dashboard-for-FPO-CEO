@@ -603,14 +603,3 @@ Figures generated:
 | `ADMIN` | admin1 / admin123 | All farmer features + rate management, alerts resolution, trust dashboard, stock management, alias manager, unmatched queries, activity log |
 
 Role is enforced via JWT claims and the `require_role()` FastAPI dependency. Attempting to access admin endpoints as a farmer returns HTTP 403.
-
----
-
-## 17. Known Limitations
-
-- **STT concurrency**: GPU inference is sequential. Latency scales linearly with concurrent users (267 ms at 1 user → 1,570 ms at 8 users). For multi-user production deployments, horizontal scaling (multiple instances) or batched inference is required.
-- **Whisper cold start**: 19.4 s on first load. Mitigated by server startup warmup, but serverless or auto-scaling deployments would need a dedicated warm instance strategy.
-- **Alias dictionary coverage**: The commodity resolver achieves 100% accuracy on the current test suite but depends entirely on the `commodity_aliases` table. Commodities or regional spellings not in the table will fall through to fuzzy matching and may fail on very dissimilar names. Admins should monitor the Unmatched Queries dashboard and add aliases as needed.
-- **Government API dependency**: Price data from data.gov.in may be delayed, unavailable, or return empty results for some commodity/district combinations. The system gracefully handles missing government data and shows local prices only when the API is unavailable.
-- **Single-language voice output**: The `answer_text` field returned by the voice pipeline is in Hinglish (mixed Hindi/English). Full Hindi TTS is not implemented.
-- **No HTTPS in development**: The default setup runs on HTTP. Production deployments should be placed behind a reverse proxy (nginx) with TLS termination.
