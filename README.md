@@ -6,28 +6,6 @@ FPO Kisan Bazaar allows farmers and FPO (Farmer Producer Organisation) agents to
 
 ---
 
-## Table of Contents
-
-1. [Overview](#1-overview)
-2. [Features](#2-features)
-3. [Architecture](#3-architecture)
-4. [Project Structure](#4-project-structure)
-5. [Database Models](#5-database-models)
-6. [API Reference](#6-api-reference)
-7. [NLP Pipeline](#7-nlp-pipeline)
-8. [STT Pipeline](#8-stt-pipeline)
-9. [Frontend](#9-frontend)
-10. [Setup and Installation](#10-setup-and-installation)
-11. [Environment Variables](#11-environment-variables)
-12. [Running the Server](#12-running-the-server)
-13. [Performance Testing](#13-performance-testing)
-14. [Benchmark Results Summary](#14-benchmark-results-summary)
-15. [Generating Figures](#15-generating-figures)
-16. [User Roles](#16-user-roles)
-17. [Known Limitations](#17-known-limitations)
-
----
-
 ## 1. Overview
 
 FPO Kisan Bazaar is a full-stack web application built with **FastAPI** (Python) on the backend and a single-page vanilla JS frontend. Its core purpose is to give small-scale vegetable farmers access to real-time price data from both the local mandi and the Indian government's data.gov.in API, with the ability to query that data by voice in their native language.
