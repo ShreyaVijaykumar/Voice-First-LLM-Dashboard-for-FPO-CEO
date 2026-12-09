@@ -596,5 +596,5 @@ Role is enforced via JWT claims and the `require_role()` FastAPI dependency. Att
 ---
 
 ## Contributors
-V Shreya [https://github.com/ShreyaVijaykumar]
-Shaik Arbaaz [https://github.com/ShaikArbaaz]
+- [V Shreya](https://github.com/ShreyaVijaykumar)
+- [Shaik Arbaaz](https://github.com/ShaikArbaaz)
