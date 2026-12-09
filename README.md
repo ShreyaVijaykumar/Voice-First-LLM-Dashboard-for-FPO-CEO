@@ -592,3 +592,9 @@ python generate_figures_1.py   # → figures_v4/ (9 figures, updated STT data + 
 | `ADMIN` | admin1 / admin123 | All farmer features + rate management, alerts resolution, trust dashboard, stock management, alias manager, unmatched queries, activity log |
 
 Role is enforced via JWT claims and the `require_role()` FastAPI dependency. Attempting to access admin endpoints as a farmer returns HTTP 403.
+
+---
+
+## Contributors
+V Shreya [https://github.com/ShreyaVijaykumar]
+Shaik Arbaaz [https://github.com/ShaikArbaaz]
