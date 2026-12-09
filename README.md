@@ -582,17 +582,6 @@ python generate_figures.py     # → figures/   (9 figures, v3 STT data)
 python generate_figures_1.py   # → figures_v4/ (9 figures, updated STT data + VAD annotations)
 ```
 
-Figures generated:
-1. API Throughput vs Concurrent Users
-2. API Latency Percentiles (p50, p95) vs Concurrent Users
-3. API Failure Rate per Load Level
-4. Spawn Rate Effect on Throughput and Latency
-5. STT Transcription Latency vs Audio Duration (with VAD region annotation)
-6. STT Real-Time Factor vs Audio Duration
-7. STT Concurrency: Throughput and Latency
-8. NLP Commodity Detection: Fuzzy-only vs 6-stage Resolver by Input Type
-9. NLP Intent Classification Per-class Precision / Recall / F1
-
 ---
 
 ## 16. User Roles
